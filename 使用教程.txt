@@ -1,0 +1,111 @@
+
+#将存储云盘挂载到存放我们训练数据的目录中
+sudo mount /dev/vdb1 /mnt/data
+
+#进入训练的目录中
+cd /mnt/data
+
+#将本地文件上传到服务器中
+scp /media/zhao/A0EE585EEE582F32/ARIES/GW_full/GW/data_generation ubuntu@36.103.199.236:/mnt/data/GW/
+
+# 开始训练
+tmux new -s train
+sudo mount /dev/vdb1 /mnt/data
+
+
+# 如何脱离训练
+Ctrl+B  然后按 D
+
+# 如何重新连接训练界面
+tmux attach -t train
+
+
+
+#  删除文件夹
+rm -rf GW
+
+
+#下载服务器上的文件
+scp ubuntu@36.103.199.236:/mnt/data/GW/train/runs /media/zhao/A0EE585EEE582F32/ARIES/GW_full/GW/train
+
+
+
+如何迁移到服务器中进行训练？？？？？？？？？
+
+
+1. 激活环境
+conda activate gw
+
+2. 安装基础科学计算库
+pip install --upgrade pip
+pip install numpy scipy matplotlib pyyaml tqdm h5py requests scikit-image
+
+
+3. 安装引力波物理专用库
+conda install -c conda-forge gwpy gwosc pycbc pyseobnr lalsuite -y
+
+
+4.安装qtam，使用源码安装的方法
+cd Qtransform_torch-main/QTAM
+
+pip install -e .
+
+5.安装pytorch
+按照device安装对应的版本即可
+
+6.打包我们的环境
+conda pack -n gw -o gw.tar.gz
+
+
+7.将环境上传到服务器
+在服务器上执行
+sudo chown -R ubuntu:ubuntu /mnt/data
+在本地计算机执行
+scp gw.tar.gz ubuntu@36.103.236.244:/mnt/data/
+
+8.在服务器上对环境进行解压
+# 创建目标文件夹
+mkdir -p /mnt/data/envs/gw
+# 解压环境
+tar -xzf /mnt/data/gw.tar.gz -C /mnt/data/envs/gw
+
+8.激活打包过来的环境：
+注意：这里不能用 conda activate，而是直接 source 它的 activate 脚本
+source /mnt/data/envs/gw/bin/activate
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

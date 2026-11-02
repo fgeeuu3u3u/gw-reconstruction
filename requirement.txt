@@ -1,0 +1,23 @@
+# 基础科学计算与工具
+numpy
+scipy
+matplotlib
+pyyaml
+tqdm
+h5py
+requests
+
+# 图像与评估指标
+scikit-image
+
+# 引力波物理与天文数据专用库
+gwpy
+gwosc
+pycbc
+pyseobnr
+lalsuite
+
+#训练
+pytorch
+QTAM
+
