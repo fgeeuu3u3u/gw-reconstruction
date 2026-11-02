@@ -1,0 +1,63 @@
+output_dir: "outputs"
+noise_dir: "../data_download/gw_data/noise"
+
+detector: "H1"
+
+duration: 2.0
+sample_rate: 4096
+merger_time_range: [1.0, 1.2]
+
+# window for windowed-SNR computation (merger ± t_before/t_after)
+t_before: 0.3
+t_after: 0.1
+tukey_alpha: 0.2
+
+sky:
+  ra_range: [0.0, 6.283185307179586]
+  cos_dec_range: [-1.0, 1.0]
+  polarization_range: [0.0, 6.283185307179586]
+  coa_phase_range: [0.0, 6.283185307179586]
+
+n_samples:
+  noise: 0
+  BBH: 100000
+
+snr:
+  train:
+    distribution: "uniform"
+    low: 8.0
+    high: 30.0
+  val:
+    distribution: "uniform"
+    low: 8.0
+    high: 30.0
+  test:
+    distribution: "uniform"
+    low: 5.0
+    high: 30.0
+
+sources:
+  BBH:
+    approximant: "SEOBNRv5PHM"
+
+    total_mass_range: [100.0, 400.0]
+    mass_ratio_range: [1.0, 10.0]
+    gap_lower: 50.0
+    gap_upper: 130.0
+
+    spin_gap_range: [0.5, 0.99]
+    spin_outside_range: [0.0, 0.99]
+
+    signal_pre: 1.0
+    signal_post: 1.0
+
+    distance_mpc: 500.0
+    f_lower: 20.0
+
+    modes:
+      - [2, 2]
+      - [2, 1]
+      - [3, 3]
+      - [3, 2]
+      - [4, 4]
+      - [4, 3]
