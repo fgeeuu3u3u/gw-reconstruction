@@ -1,0 +1,25 @@
+# Input / output
+input_dir: "../data_generation/outputs/train/BBH"
+output_dir: "train/BBH"
+file_pattern: "*.npz"
+
+# Whitening
+crop_sec: 0.5
+fftlength: 0.5
+
+# Q transform
+frange: [20.0, 400.0]
+q_value: 18.0
+num_freq: 64
+num_time: 160
+
+# Window around merger to keep (seconds)
+t_before: 0.3
+t_after: 0.1
+
+# What to save
+save_amplitude: true
+save_phase: true
+
+# Parallel workers
+n_workers: 4

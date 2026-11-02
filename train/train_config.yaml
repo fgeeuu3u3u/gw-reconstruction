@@ -1,0 +1,38 @@
+seed: 42
+
+device: "auto"
+
+data:
+  data_dir: "train/BBH"
+  file_pattern: "*.npz"
+  split_ratios: [0.8, 0.1, 0.1]
+
+model:
+  base_channels: 32
+  input_size: 64
+  mask_beta: 2.0
+
+training:
+  batch_size: 64
+  lr: 8.0e-4
+  weight_decay: 1.0e-5
+  grad_clip: 5.0
+  num_workers: 4
+  
+  scheduler:
+    lr_patience: 8
+    factor: 0.5
+    min_lr: 1.0e-6
+
+stage1:
+  epochs: 100
+  early_stop_patience: 15
+  ckpt_path: "runs/stage1/amp_model.pt"
+
+stage2:
+  epochs: 100
+  early_stop_patience: 15
+  ckpt_path: "runs/stage2/phase_model.pt"
+
+inference:
+  out_dir: "runs/inference"
