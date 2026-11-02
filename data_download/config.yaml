@@ -1,0 +1,31 @@
+data_dir: "./gw_data"
+manifest_file: "./gw_data/manifest.json"
+
+selected_run: "O4a"
+selected_detector: "H1"
+
+signal_duration: 32
+noise_duration: 32
+
+noise_segments_per_run: 10000
+event_mask: 16.0
+
+runs:
+  O1:
+    catalogs: ["GWTC-1-confident", "GWTC-1-marginal"]
+    detectors: ["H1", "L1"]
+  O2:
+    catalogs: ["GWTC-2.1-confident", "GWTC-2.1-marginal"]
+    detectors: ["H1", "L1", "V1"]
+  O3a:
+    catalogs: ["GWTC-3-confident", "GWTC-3-marginal"]
+    detectors: ["H1", "L1", "V1"]
+  O3b:
+    catalogs: ["GWTC-3-confident", "GWTC-3-marginal"]
+    detectors: ["H1", "L1", "V1"]
+  O4a:
+    catalogs: ["GWTC-4.1"]
+    detectors: ["H1", "L1", "V1"]
+  O4b:
+    catalogs: ["GWTC-5.0"]
+    detectors: ["H1", "L1", "V1"]
