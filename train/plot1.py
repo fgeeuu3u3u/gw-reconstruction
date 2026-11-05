@@ -4,7 +4,6 @@ from pathlib import Path
 import yaml
 from whitening import whiten_strain_signal_noise
 
-# --- 设置论文风格样式 ---
 plt.rcParams.update({
     "font.family": "serif",
     "font.size": 12,
